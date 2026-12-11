@@ -1,7 +1,7 @@
-# crypto-backtester
+# TradeJournal
 
 A small Python backtester for crypto trading strategies on BTC, ETH, SOL and XRP, with a
-paper-trading journal and a risk-based position-size calculator. It downloads real candles
+paper-trading journal (`python -m cryptobt journal`) and a risk-based position-size calculator. It downloads real candles
 from Binance's public API with no account or API key, tests strategies with realistic costs,
 and checks them out of sample with walk-forward testing so you aren't just curve-fitting.
 
@@ -59,7 +59,7 @@ return and drawdown for comparison. Annualisation assumes 24/7 trading (365 days
 ## Setup
 
 ```bash
-git clone <this repo> && cd crypto-backtester
+git clone https://github.com/hecker-go-brrr/TradeJournal && cd TradeJournal
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 python -m pytest            # 21 tests
@@ -84,6 +84,10 @@ python -m cryptobt journal stats
 
 `stats` splits results by setup, by emotion and by whether you followed the plan. Its purpose
 is to show which setups actually make money and whether FOMO or revenge trades are what cost you.
+
+## Related
+
+[MarketFeeling](https://github.com/hecker-go-brrr/MarketFeeling) tracks funding, open interest and sentiment and writes a daily trade plan that pairs with this journal.
 
 ## Limitations
 
